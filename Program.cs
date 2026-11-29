@@ -11,8 +11,6 @@ Console.WriteLine(artem.GetInfo());
 Console.WriteLine();
 Console.WriteLine(alexander.GetInfo());
 
-alexander.Health = -100;
-
 
 Console.WriteLine();
 Console.WriteLine("--------------------------------");
@@ -65,3 +63,19 @@ foreach (Music album in collection) {
         Console.WriteLine($"Альбом \"{album.Name}\" от {album.Artist} нельзя слушать");
     }
 }
+
+Console.WriteLine();
+Console.WriteLine("Практическая №3");
+Console.WriteLine();
+Console.WriteLine("Создаём альбомы с годами 1500, 2027 и 2000, а также с пустыми названиями/артистами и названиями/артистами с пробелами:");
+
+Music alb1 = new Music("    Test Album 1       ", "Und", 1500);
+Music alb2 = new Music("    ", "    Und      ", 2027);
+Music alb3 = new Music("     Test Album 3     ", "    ", 2000);
+
+Console.WriteLine(alb1.GetInfo());
+Console.WriteLine();
+Console.WriteLine(alb2.GetInfo());
+Console.WriteLine();
+Console.WriteLine(alb3.GetInfo());
+Console.WriteLine();

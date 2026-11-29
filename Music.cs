@@ -1,8 +1,40 @@
 public class Music {
-    public string Name;
-    public string Artist;
+    public string _name = "Unknown Album";
+
+    public string Name {
+        get {
+            return _name;
+        }
+
+        private set {
+            if (string.IsNullOrWhiteSpace(value)) {
+                _name = "Unknown Album";
+                return;
+            }
+
+            _name = value.Trim();
+        }
+    }
+
+    public string _artist = "Unknown Artist";
+
+    public string Artist {
+        get {
+            return _artist;
+        }
+
+        private set {
+            if (string.IsNullOrWhiteSpace(value)) {
+                _artist = "Unknown Artist";
+                return;
+            }
+
+            _artist = value.Trim();
+        }
+    }
+
     public string Type;
-    public int Year;
+    public int Year { get; private set; }
     public double Rating;
     public int NumberOfRatings;
 
@@ -11,6 +43,14 @@ public class Music {
         Artist = artist;
         Type = "Album";
         Year = year;
+
+        if (Year < 1900) {
+            Year = 1900;
+        }
+        else if (Year > DateTime.Now.Year) {
+            Year = DateTime.Now.Year;
+        }
+
         Rating = 0.0;
         NumberOfRatings = 0;
     }

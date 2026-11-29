@@ -1,36 +1,53 @@
 public class Hero {
-    public string Name;
+    public string _name = "Безымянный герой";
+
+    public string Name {
+        get {
+            return _name;
+        }
+
+        private set {
+            if (string.IsNullOrWhiteSpace(value)) {
+                _name = "Безымянный герой";
+                return;
+            }
+
+            _name = value.Trim();
+        }
+    }
+
     public int Health { get; private set; }
     public int MaxHealth { get; private set; }
-    public int Level;
-    public int Experience;
+    public int Level { get; private set; }
+    public int Experience { get; private set; }
+
 
     public Hero(string name, int health) {
-    Name = name;
+        Name = name;
 
-    MaxHealth = health;
+        MaxHealth = health;
 
-    if (MaxHealth <= 0) {
-        MaxHealth = 100;
+        if (MaxHealth <= 0) {
+            MaxHealth = 100;
+        }
+
+        if (MaxHealth > 200) {
+            MaxHealth = 200;
+        }
+
+        Health = health;
+
+        if (Health < 0) {
+            Health = 0;
+        }
+
+        if (Health > MaxHealth) {
+            Health = MaxHealth;
+        }
+
+        Level = 1;
+        Experience = 0;
     }
-
-    if (MaxHealth > 200) {
-        MaxHealth = 200;
-    }
-
-    Health = health;
-
-    if (Health < 0) {
-        Health = 0;
-    }
-
-    if (Health > MaxHealth) {
-        Health = MaxHealth;
-    }
-
-    Level = 1;
-    Experience = 0;
-}
 
 
     public void TakeDamage(int damage) {
@@ -65,13 +82,17 @@ public class Hero {
             return;
         }
 
+        if (amount > 2147483647 - Experience) {
+            return;
+        }
+
         Experience += amount;
     }
 
     public bool IsAlive() {
         return Health > 0;
     }
-    
+
     public string GetInfo() {
         return $">>> {Name} <<<\n" +
                $"Здоровье: {Health}\n" +
