@@ -52,6 +52,32 @@ if (strongest != null) {
 
 Console.WriteLine();
 Console.WriteLine("--------------------------------");
+Console.WriteLine("ДОПОЛНИТЕЛЬНЫЕ ЗАДАНИЯ");
+Console.WriteLine("--------------------------------");
+Console.WriteLine();
+
+List<Hero> healthy = guild.SelectHealthy(120);
+
+Console.WriteLine("Здоровые герои:");
+foreach (Hero hero in healthy) {
+    Console.WriteLine($"{hero.Name} ({hero.Health})");
+}
+Console.WriteLine();
+
+Console.WriteLine("До удаления героя из подборки здоровых");
+Console.WriteLine($"В подборке: {healthy.Count} героев");
+Console.WriteLine($"В гильдии: {guild.MemberCount} героев");
+
+if (strongest != null) {
+    healthy.Remove(strongest);
+}
+
+Console.WriteLine("После удаления героя из подборки здоровых");
+Console.WriteLine($"В подборке: {healthy.Count} героев");
+Console.WriteLine($"В гильдии: {guild.MemberCount} героев");
+
+Console.WriteLine();
+Console.WriteLine("--------------------------------");
 Console.WriteLine("САМОСТОЯТЕЛЬНЫЕ ЗАДАНИЯ");
 Console.WriteLine("--------------------------------");
 Console.WriteLine();
@@ -115,7 +141,7 @@ Console.WriteLine();
 
 Console.WriteLine();
 Console.WriteLine("Практическая №4 и №5");
-Console.WriteLine("Список был создан заранее в первой практической (находится выше), но в шаге 13 был заменён на класс MusicCollection.");
+Console.WriteLine("Список был создан заранее в первой практической (находится выше), но в шаге 13 Практической №4 был заменён на класс MusicCollection.");
 Console.WriteLine();
 
 Music sandman = new Music("Песочный человек", "17 SEVENTEEN", 2022);

@@ -78,4 +78,14 @@ public class Guild {
 
         return strongest;
     }
+
+    public List<Hero> SelectHealthy(int minimum) {
+        List<Hero> healthy = new List<Hero>();
+        foreach (Hero hero in _heroes) {
+            if (hero.Health >= minimum) {
+                healthy.Add(hero);
+            }
+        }
+        return healthy;
+    }
 }
