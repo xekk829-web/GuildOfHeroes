@@ -11,41 +11,42 @@ alexander.Heal(10);
 
 Guild guild = new Guild("Гильдия героев");
 
-guild.Heroes.Add(yaroslav);
-guild.Heroes.Add(anastasia);
-guild.Heroes.Add(artem);
-guild.Heroes.Add(alexander);
-guild.Heroes.Add(sergey);
+guild.AddHero(yaroslav);
+guild.AddHero(anastasia);
+guild.AddHero(artem);
+guild.AddHero(alexander);
+guild.AddHero(sergey);
+List<Hero> members = guild.GetMembers();
 
 Console.WriteLine($">>> {guild.Name}: перекличка <<<");
-Console.WriteLine($"Участников: {guild.Heroes.Count}");
+Console.WriteLine($"Участников: {guild.MemberCount}");
 
-if (guild.Heroes.Count > 0) {
-    Console.WriteLine($"Первый: {guild.Heroes[0].Name}");
-    Console.WriteLine($"Последний: {guild.Heroes[guild.Heroes.Count - 1].Name}");
+if (members.Count > 0) {
+    Console.WriteLine($"Первый: {members[0].Name}");
+    Console.WriteLine($"Последний: {members[members.Count - 1].Name}");
 }
 
 Console.WriteLine();
-foreach (Hero hero in guild.Heroes) {
+foreach (Hero hero in members) {
     Console.WriteLine(hero.GetInfo());
     Console.WriteLine();
 }
 
-int strongCount = 0;
-foreach (Hero hero in guild.Heroes) {
-    if (hero.Health >= 120) {
-        strongCount++;
-    }
+Hero? found = guild.FindHeroByName(" аРтЁм ");
+if (found != null) {
+    Console.WriteLine($"Найден по запросу « аРтЁм »: {found.Name}");
 }
-Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {strongCount}");
+else {
+    Console.WriteLine("По запросу « аРтЁм » никого нет.");
+}
 
-if (guild.Heroes.Count > 0) {
-    Hero strongest = guild.Heroes[0];
-    for (int i = 1; i < guild.Heroes.Count; i++) {
-        if (guild.Heroes[i].Health > strongest.Health) {
-            strongest = guild.Heroes[i];
-        }
-    }
+Console.WriteLine($"Повтор Александра принят: {guild.AddHero(alexander)}");
+Console.WriteLine($"Удалён отсутствующий: {guild.RemoveHero("Борис")}");
+Console.WriteLine($"Участников после проверок: {guild.MemberCount}");
+Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {guild.CountHealthy(120)}");
+
+Hero? strongest = guild.FindStrongest();
+if (strongest != null) {
     Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
 }
 
@@ -60,42 +61,34 @@ Music shqcore = new Music("Shqcore", "Sqwore", 2025);
 Music militantum = new Music("MILITANTUM", "тёмный принц", 2026);
 
 MusicCollection musicCollection = new MusicCollection("Моя коллекция");
-musicCollection.Albums.Add(hm);
-musicCollection.Albums.Add(shqcore);
-musicCollection.Albums.Add(militantum);
-int counter = 1;
+musicCollection.AddAlbum(hm);
+musicCollection.AddAlbum(shqcore);
+musicCollection.AddAlbum(militantum);
 
-foreach (Music album in musicCollection.Albums) {
-    Console.WriteLine($"=== АЛЬБОМ {counter} ===");
-    Console.WriteLine(album.GetInfo());
-    Console.WriteLine();
-    counter++;
-}
+hm.Type = "EP";
 
-musicCollection.Albums[0].Type = "EP";
+Console.WriteLine($"Оценка альбома \"{shqcore.Name}\" до вызова: {shqcore.Rating} с {shqcore.NumberOfRatings} оценок пользователей");
 
-Console.WriteLine($"Оценка альбома \"{musicCollection.Albums[1].Name}\" до вызова: {musicCollection.Albums[1].Rating} с {musicCollection.Albums[1].NumberOfRatings} оценок пользователей");
+shqcore.AddRating(5);
+shqcore.AddRating(4);
+shqcore.AddRating(5);
 
-musicCollection.Albums[1].AddRating(5);
-musicCollection.Albums[1].AddRating(4);
-musicCollection.Albums[1].AddRating(5);
+Console.WriteLine($"Оценка альбома \"{shqcore.Name}\" после трёх правильных вызовов: {shqcore.Rating} с {shqcore.NumberOfRatings} оценок пользователей");
 
-Console.WriteLine($"Оценка альбома \"{musicCollection.Albums[1].Name}\" после трёх правильных вызовов: {musicCollection.Albums[1].Rating} с {musicCollection.Albums[1].NumberOfRatings} оценок пользователей");
+shqcore.AddRating(6);
+shqcore.AddRating(-2);
 
-musicCollection.Albums[1].AddRating(6);
-musicCollection.Albums[1].AddRating(-2);
+Console.WriteLine($"Оценка альбома \"{shqcore.Name}\" после двух неправильных вызовов (не изменился): {shqcore.Rating} с {shqcore.NumberOfRatings} оценок пользователей");
 
-Console.WriteLine($"Оценка альбома \"{musicCollection.Albums[1].Name}\" после двух неправильных вызовов (не изменился): {musicCollection.Albums[1].Rating} с {musicCollection.Albums[1].NumberOfRatings} оценок пользователей");
+hm.AddRating(3);
+hm.AddRating(4);
+hm.AddRating(3);
 
-musicCollection.Albums[0].AddRating(3);
-musicCollection.Albums[0].AddRating(4);
-musicCollection.Albums[0].AddRating(3);
+militantum.AddRating(5);
+militantum.AddRating(4);
+militantum.AddRating(4);
 
-musicCollection.Albums[2].AddRating(5);
-musicCollection.Albums[2].AddRating(4);
-musicCollection.Albums[2].AddRating(4);
-
-foreach (Music album in musicCollection.Albums) {
+foreach (Music album in musicCollection.GetAlbums()) {
     if (album.IsRecommended(4.0)) {
         Console.WriteLine($"Альбом \"{album.Name}\" от {album.Artist} можно слушать");
     }
@@ -121,21 +114,22 @@ Console.WriteLine(alb3.GetInfo());
 Console.WriteLine();
 
 Console.WriteLine();
-Console.WriteLine("Практическая №4");
+Console.WriteLine("Практическая №4 и №5");
 Console.WriteLine("Список был создан заранее в первой практической (находится выше), но в шаге 13 был заменён на класс MusicCollection.");
 Console.WriteLine();
 
 Music sandman = new Music("Песочный человек", "17 SEVENTEEN", 2022);
-musicCollection.Albums.Add(sandman);
+musicCollection.AddAlbum(sandman);
 
-Console.WriteLine($"Количество: {musicCollection.Albums.Count}");
+Console.WriteLine($"Количество: {musicCollection.AlbumCount()}");
 
-if (musicCollection.Albums.Count > 0) {
-    Console.WriteLine($"Первый альбом: {musicCollection.Albums[0]} | Последний: {musicCollection.Albums[musicCollection.Albums.Count - 1]}");
+if (musicCollection.AlbumCount() > 0) {
+    List<Music> albums = musicCollection.GetAlbums();
+    Console.WriteLine($"Первый альбом: {albums[0]} | Последний: {albums[albums.Count - 1]}");
 }
 
-counter = 1;
-foreach (Music album in musicCollection.Albums) {
+int counter = 1;
+foreach (Music album in musicCollection.GetAlbums()) {
     Console.WriteLine($"=== АЛЬБОМ {counter} ===");
     Console.WriteLine(album.GetInfo());
     Console.WriteLine();
@@ -143,7 +137,7 @@ foreach (Music album in musicCollection.Albums) {
 }
 
 int musicAfter2024 = 0;
-foreach (Music album in musicCollection.Albums) {
+foreach (Music album in musicCollection.GetAlbums()) {
     if (album.Year > 2024) {
         musicAfter2024++;
     }
@@ -153,4 +147,9 @@ Console.WriteLine($"Альбомов, вышедших после 2024: {musicAf
 sandman.AddRating(5);
 Console.WriteLine($"Количество оценок альбома {sandman.Name} после добавления");
 Console.WriteLine($"У самого объекта: {sandman.NumberOfRatings}");
-Console.WriteLine($"В списке: {musicCollection.Albums[3].NumberOfRatings}");
+
+Music? findedAlbum = musicCollection.FindAlbum("Песочный человек", "17 SEVENTEEN");
+
+if (findedAlbum != null) {
+    Console.WriteLine($"В списке: {findedAlbum.NumberOfRatings}");
+}
