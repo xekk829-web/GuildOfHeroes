@@ -16,39 +16,31 @@ guild.AddHero(anastasia);
 guild.AddHero(artem);
 guild.AddHero(alexander);
 guild.AddHero(sergey);
-List<Hero> members = guild.GetMembers();
 
-Console.WriteLine($">>> {guild.Name}: перекличка <<<");
-Console.WriteLine($"Участников: {guild.MemberCount}");
+Console.WriteLine($">>> {guild.Name}: участников {guild.MemberCount} <<<");
+Console.WriteLine();
 
-if (members.Count > 0) {
-    Console.WriteLine($"Первый: {members[0].Name}");
-    Console.WriteLine($"Последний: {members[members.Count - 1].Name}");
+QuestBoard board = new QuestBoard(guild);
+
+Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
+Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
+Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
+
+Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
+Hero? assigned = floatQuest.AssignedHero;
+if (assigned != null) {
+    Console.WriteLine($"Исполнитель: {assigned.Name}");
 }
+Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+
+Console.WriteLine($"Завершение: {board.TryComplete(101)}");
+Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
+Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
+Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
 
 Console.WriteLine();
-foreach (Hero hero in members) {
-    Console.WriteLine(hero.GetInfo());
-    Console.WriteLine();
-}
-
-Hero? found = guild.FindHeroByName(" аРтЁм ");
-if (found != null) {
-    Console.WriteLine($"Найден по запросу « аРтЁм »: {found.Name}");
-}
-else {
-    Console.WriteLine("По запросу « аРтЁм » никого нет.");
-}
-
-Console.WriteLine($"Повтор Александра принят: {guild.AddHero(alexander)}");
-Console.WriteLine($"Удалён отсутствующий: {guild.RemoveHero("Борис")}");
-Console.WriteLine($"Участников после проверок: {guild.MemberCount}");
-Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {guild.CountHealthy(120)}");
-
-Hero? strongest = guild.FindStrongest();
-if (strongest != null) {
-    Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
-}
+Console.WriteLine(floatQuest.GetInfo());
+Console.WriteLine(sergey.GetInfo());
 
 Console.WriteLine();
 Console.WriteLine("--------------------------------");
@@ -56,25 +48,7 @@ Console.WriteLine("ДОПОЛНИТЕЛЬНЫЕ ЗАДАНИЯ");
 Console.WriteLine("--------------------------------");
 Console.WriteLine();
 
-List<Hero> healthy = guild.SelectHealthy(120);
 
-Console.WriteLine("Здоровые герои:");
-foreach (Hero hero in healthy) {
-    Console.WriteLine($"{hero.Name} ({hero.Health})");
-}
-Console.WriteLine();
-
-Console.WriteLine("До удаления героя из подборки здоровых");
-Console.WriteLine($"В подборке: {healthy.Count} героев");
-Console.WriteLine($"В гильдии: {guild.MemberCount} героев");
-
-if (strongest != null) {
-    healthy.Remove(strongest);
-}
-
-Console.WriteLine("После удаления героя из подборки здоровых");
-Console.WriteLine($"В подборке: {healthy.Count} героев");
-Console.WriteLine($"В гильдии: {guild.MemberCount} героев");
 
 Console.WriteLine();
 Console.WriteLine("--------------------------------");
@@ -178,4 +152,37 @@ Music? findedAlbum = musicCollection.FindAlbum("Песочный человек"
 
 if (findedAlbum != null) {
     Console.WriteLine($"В списке: {findedAlbum.NumberOfRatings}");
+}
+
+Console.WriteLine();
+Console.WriteLine("Практическая №6");
+Console.WriteLine();
+
+MusicReview falseReview = new MusicReview(101, 5);
+Console.WriteLine($"Попытка выставить оценку несуществующему альбому: {falseReview.TrySetRate()}");
+
+MusicReview fakeReview = new MusicReview(101, 10);
+Console.WriteLine($"Попытка выставить неправильную оценку: {fakeReview.TrySetAlbum(shqcore)}");
+Console.WriteLine();
+
+Music undertale = new Music("Undertale Soundtrack", "Toby Fox", 2015);
+musicCollection.AddAlbum(undertale);
+
+Console.WriteLine("Альбом до выставления оценки:");
+Console.WriteLine(undertale.GetInfo());
+Console.WriteLine();
+
+MusicReview review = new MusicReview(102, 5);
+review.TrySetAlbum(undertale);
+review.TrySetRate();
+
+Console.WriteLine("Альбом после выставления оценки:");
+Console.WriteLine(undertale.GetInfo());
+Console.WriteLine();
+Console.WriteLine("Альбом в контейнере после выставления оценки:");
+
+Music? undertaleFromColletion = musicCollection.FindAlbum("Undertale Soundtrack", "Toby Fox");
+
+if (undertaleFromColletion != null) {
+    Console.WriteLine(undertaleFromColletion.GetInfo());
 }
