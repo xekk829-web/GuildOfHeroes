@@ -22,25 +22,35 @@ Console.WriteLine();
 
 QuestBoard board = new QuestBoard(guild);
 
-Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
-Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
-Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
+board.AddQuest(new Quest(101, "Вернуть поплавок", 100, 30));
+board.TryAssign(101, "Сергей");
+board.TryComplete(101);
 
-Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
-Hero? assigned = floatQuest.AssignedHero;
-if (assigned != null) {
-    Console.WriteLine($"Исполнитель: {assigned.Name}");
-}
-Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+board.AddQuest(new Quest(102, "Проверить нижнюю площадку", 100, 10));
+board.AddQuest(new Quest(103, "Снять мерки для насоса больницы", 100, 20));
+board.AddQuest(new Quest(104, "Обследовать ответвление", 100, 15));
 
-Console.WriteLine($"Завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
-Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+Console.WriteLine($"Сергей на №102: {board.TryAssign(102, "Сергей")}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Отмена №102: {board.TryCancel(102)}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Завершение №103: {board.TryComplete(103)}");
+Console.WriteLine($"Ярослав на №104: {board.TryAssign(104, "Ярослав")}");
+Console.WriteLine($"Удалить Сергея: {board.TryRemoveMember("Сергей")}");
 
 Console.WriteLine();
-Console.WriteLine(floatQuest.GetInfo());
+List<Quest> quests = board.GetQuests();
+foreach (Quest quest in quests) {
+    Console.WriteLine(quest.GetInfo());
+}
+
+Console.WriteLine();
 Console.WriteLine(sergey.GetInfo());
+Console.WriteLine($"Открыто: {board.CountByStatus(QuestStatus.Open)}, назначено: {board.CountByStatus(QuestStatus.Assigned)}, выполнено: {board.CountByStatus(QuestStatus.Completed)}, отменено: {board.CountByStatus(QuestStatus.Cancelled)}");
+Quest? yaroslavQuest = board.FindActiveQuest("Ярослав");
+Console.WriteLine($"Ярослав сейчас: {(yaroslavQuest != null ? $"№{yaroslavQuest.Id}: «{yaroslavQuest.Title}»" : "свободен")}");
+Quest? sergeyQuest = board.FindActiveQuest("Сергей");
+Console.WriteLine($"Сергей сейчас: {(sergeyQuest != null ? $"№{sergeyQuest.Id}: «{sergeyQuest.Title}»" : "свободен")}");
 
 Console.WriteLine();
 Console.WriteLine("--------------------------------");
@@ -48,7 +58,11 @@ Console.WriteLine("ДОПОЛНИТЕЛЬНЫЕ ЗАДАНИЯ");
 Console.WriteLine("--------------------------------");
 Console.WriteLine();
 
-
+List<Quest> sergeyQuests = board.GetQuestsOf("Сергей");
+Console.WriteLine("Все квесты Сергея:");
+foreach (Quest quest in sergeyQuests) {
+    Console.WriteLine($"№{quest.Id} «{quest.Title}», статус: {quest.GetStatusText()}");
+}
 
 Console.WriteLine();
 Console.WriteLine("--------------------------------");
@@ -186,3 +200,27 @@ Music? undertaleFromColletion = musicCollection.FindAlbum("Undertale Soundtrack"
 if (undertaleFromColletion != null) {
     Console.WriteLine(undertaleFromColletion.GetInfo());
 }
+
+Console.WriteLine();
+Console.WriteLine("Практическая №7");
+Console.WriteLine();
+
+Reviews reviews = new Reviews(musicCollection);
+
+reviews.AddReview(new MusicReview(111, 5));
+reviews.AddReview(new MusicReview(112, 4));
+reviews.AddReview(new MusicReview(113, 5));
+
+Console.WriteLine($"Начать писать рецензию на Shqcore (id: 111): {reviews.TrySetAlbum(111, "Shqcore", "Sqwore")}");
+Console.WriteLine($"Начать писать рецензию на Shqcore (id: 112): {reviews.TrySetAlbum(112, "Shqcore", "Sqwore")}");
+Console.WriteLine($"Отмена оценки Shqcore (id 111): {reviews.TryCancel(111)}");
+Console.WriteLine($"Начать писать рецензию на Песочный человек (id: 113): {reviews.TrySetAlbum(113, "Песочный человек", "17 SEVENTEEN")}");
+Console.WriteLine($"Завершить написание рецензии на Песочный человек (id:113): {reviews.TrySetRate(113)}");
+Console.WriteLine($"Начать писать рецензию на Shqcore (id: 112): {reviews.TrySetAlbum(112, "Shqcore", "Sqwore")}");
+Console.WriteLine($"Завершить написание рецензии на Shqcore (id:112): {reviews.TrySetRate(112)}");
+Console.WriteLine();
+
+Console.WriteLine("Альбомы после выставления оценки:");
+Console.WriteLine(shqcore.GetInfo());
+Console.WriteLine();
+Console.WriteLine(sandman.GetInfo());
